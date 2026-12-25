@@ -1,1 +1,46 @@
+<html>
+<head>
+    <title>Digivision</title>
+    <link rel="icon" href="favico.png">
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="guide.css" />
+    <script src="guidecore.js"></script>
+    <!-- Load external JS file that defines getchannel() -->
+    <script src="https://back-piestech28.github.io/digivision/v2/cable.js"></script>
+    <script>
+        onload = function () {
+            try {
+                channels = getwebchannels();
+                bootguide();
+            }
+            catch {
+                clockbox.style.display = "none";
+                guidebody.style.width = "40%"
+                guidebody.style.borderRadius = "15px"
+                guidebody.style.background = "linear-gradient(0deg,rgba(206, 206, 206, 1) 0%, rgba(250, 242, 253, 1) 100%)"
+                guidebody.innerHTML = ""
+                guidebody.innerHTML = '<h1>An error has occured</h1><h2>Please press refresh to try again</h2><button onclick="window.location.reload()" onmouseover="hoversfx.play()">Refresh</button>';
 
+            }
+            var timerID = setInterval(function () {
+                getclock();
+            }, 60 * 1);
+        }
+    </script>
+</head>
+<body>
+    <div class="bg" id ="bg">
+	</div>
+	<div class="content">
+        <center>
+            <div class="clockbox" id="clockbox">
+                <span class="clock" id="clock">00:00</span>
+            </div>
+            <div id="guidebody" class="guidebody">
+
+            </div>
+        </center>
+    </div>
+    <div class="crt"></div>
+</body>
+</html>
